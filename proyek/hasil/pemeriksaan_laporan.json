@@ -1,0 +1,224 @@
+{
+  "aturan_bintang_maks_3": {
+    "cost": 3.005917159763314,
+    "recall": 0.99179580674567,
+    "precision": 0.9832806145503841,
+    "f1": 0.987519854776492,
+    "pr_auc": 0.9794739453949621,
+    "ece": 0.013017751479289952,
+    "tp": 2176,
+    "fp": 37,
+    "fn": 18,
+    "tn": 1994
+  },
+  "aturan_bintang_per_lipatan": {
+    "cost": [
+      3.0033592455004166,
+      1.1781583095978023
+    ],
+    "recall": [
+      0.9918065798884645,
+      0.005694213656644492
+    ],
+    "precision": [
+      0.9833899525763972,
+      0.009923233205402936
+    ],
+    "f1": [
+      0.9875381515671426,
+      0.0037736343078491053
+    ],
+    "pr_auc": [
+      0.9795561554237059,
+      0.008340899145585187
+    ],
+    "ece": [
+      0.013017448695481937,
+      0.0040243899076385205
+    ]
+  },
+  "keluhan_per_bintang": {
+    "1": {
+      "sum": 1395,
+      "count": 1395
+    },
+    "2": {
+      "sum": 459,
+      "count": 459
+    },
+    "3": {
+      "sum": 322,
+      "count": 359
+    },
+    "4": {
+      "sum": 16,
+      "count": 314
+    },
+    "5": {
+      "sum": 2,
+      "count": 1698
+    }
+  },
+  "emosi_per_sentimen": {
+    "Anger": {
+      "Negative": 699,
+      "Positive": 0
+    },
+    "Fear": {
+      "Negative": 920,
+      "Positive": 0
+    },
+    "Happy": {
+      "Negative": 0,
+      "Positive": 1770
+    },
+    "Love": {
+      "Negative": 0,
+      "Positive": 809
+    },
+    "Sadness": {
+      "Negative": 1202,
+      "Positive": 0
+    }
+  },
+  "model_lain": {
+    "naive_bayes": {
+      "cost": [
+        10.15811722748579,
+        1.6975276801203354
+      ],
+      "recall": [
+        0.9840418614429964,
+        0.004281593450013813
+      ],
+      "precision": [
+        0.8947786437669085,
+        0.01057425621971717
+      ],
+      "f1": [
+        0.9372761682395963,
+        0.007493819421181548
+      ],
+      "pr_auc": [
+        0.9864210974757798,
+        0.0038920377775626736
+      ],
+      "ece": [
+        0.08843168200540466,
+        0.0051104341565014815
+      ]
+    },
+    "svm_linear": {
+      "cost": [
+        10.110693857830688,
+        1.2973343253247187
+      ],
+      "recall": [
+        0.9835976844108076,
+        0.005892738589414384
+      ],
+      "precision": [
+        0.8978665245258333,
+        0.025164601546287954
+      ],
+      "f1": [
+        0.9385832070095171,
+        0.012355378064981035
+      ],
+      "pr_auc": [
+        0.9890599519155481,
+        0.0031693215099757826
+      ],
+      "ece": [
+        0.1128297361497673,
+        0.010450105931599162
+      ]
+    }
+  },
+  "selisih_threshold_per_lipatan": [
+    0.5207100591715976,
+    -0.3598071514525695,
+    1.4172234457659034
+  ],
+  "biaya_per_tag": {
+    "huruf dipanjangkan atau slang": 12,
+    "isi campuran": 61,
+    "keluhan pendek atau halus": 40,
+    "label meragukan": 5,
+    "pujian memakai kata negatif": 27,
+    "pujian tanpa kata kunci jelas": 11
+  },
+  "bintang_5": {
+    "bagian_data": 0.40189349112426037,
+    "bagian_kesalahan": 0.5404255319148936,
+    "tag_kata_negatif_dari_bintang_5": 25
+  },
+  "bobot": {
+    "keluhan": [
+      "tidak",
+      "kurang",
+      "kecewa",
+      "gak",
+      "jelek",
+      "ga",
+      "tdk",
+      "rusak",
+      "lama",
+      "tidak sesuai",
+      "dikirim",
+      "yg",
+      "padahal",
+      "tipis",
+      "tdk sesuai"
+    ],
+    "bukan_keluhan": [
+      "bagus",
+      "mantap",
+      "aman",
+      "cepat",
+      "sesuai",
+      "overall",
+      "baik",
+      "puas",
+      "ok",
+      "alhamdulillah",
+      "rapi",
+      "keren",
+      "terimakasih",
+      "mantab",
+      "juga"
+    ]
+  },
+  "selang_tag": {
+    "isi campuran": [
+      37,
+      0.28182212569509163,
+      0.46779652424866885
+    ],
+    "pujian memakai kata negatif": [
+      27,
+      0.1926946091766482,
+      0.3643230022623127
+    ],
+    "huruf dipanjangkan atau slang": [
+      12,
+      0.06999337365267776,
+      0.19812268002908368
+    ],
+    "pujian tanpa kata kunci jelas": [
+      11,
+      0.06254131955225126,
+      0.18631463027903022
+    ],
+    "keluhan pendek atau halus": [
+      8,
+      0.04109296948581091,
+      0.14998266879403072
+    ],
+    "label meragukan": [
+      5,
+      0.02154336145631356,
+      0.11175196527208817
+    ]
+  }
+}

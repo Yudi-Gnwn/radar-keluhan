@@ -35,7 +35,7 @@ python -m pytest
 
 Untuk ikut menguji container yang sedang berjalan, jalankan `$env:RADAR_URL='http://127.0.0.1:8001'` sebelum pytest. Waktu rollback diukur dengan `src/rollback_test.py`.
 
-`src/final_test.py` membuka data uji dan menolak berjalan bila `hasil/test_final.json` sudah ada. `src/extra_checks.py` berisi pemeriksaan setelah model dikunci. Angka latency bergantung pada laptop.
+`src/final_test.py` membuka data uji dan menolak berjalan bila `hasil/test_final.json` sudah ada. `src/extra_checks.py` dan `src/report_checks.py` berisi pemeriksaan setelah model dikunci (hasilnya di `hasil/pemeriksaan_tambahan.json` dan `hasil/pemeriksaan_laporan.json`). Angka latency bergantung pada laptop.
 
 ## Data
 
