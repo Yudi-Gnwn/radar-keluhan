@@ -5,14 +5,12 @@ from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
+from predict import normalize_text  # satu definisi untuk melatih dan melayani
+
 SEED = 42
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "PRDECT-ID Dataset.csv"
 
-
-def normalize_text(text: str) -> str:
-    """Huruf kecil dan spasi dirapikan. Dipakai saat melatih dan saat melayani."""
-    return " ".join(text.lower().split())
 
 
 def load_clean(path=RAW) -> pd.DataFrame:
