@@ -1,41 +1,71 @@
-# UAS Kecerdasan Buatan: Evaluasi dan Deployment Model
+# Radar Keluhan
+
+Tugas UAS Kecerdasan Buatan, Teknik Informatika, Universitas Pelita Bangsa.
+
+Radar Keluhan membaca teks ulasan toko online berbahasa Indonesia, lalu menandai ulasan yang berisi keluhan. Tujuannya membantu CS memilih ulasan mana yang perlu dibaca lebih dulu.
+
+Modelnya memakai TF-IDF dan regresi logistik, dijalankan sebagai API dengan FastAPI, dan dikemas dengan Docker.
+
+## Kelompok
+
+- Muhammad Akmal Hafiz ([@akmal-hafiz](https://github.com/akmal-hafiz))
+- Yudi Gunawan
+
+## Hasil
+
+Diuji pada 1.063 ulasan dari produk yang tidak ada di data latih:
+
+| Ukuran | Nilai |
+|---|---|
+| Keluhan yang tertangkap | 543 dari 552 (98,4%) |
+| Salah alarm | 55 ulasan |
+| Precision | 0,908 |
+| F1 | 0,944 |
+
+Model masih sering salah pada pujian yang memakai kata negatif, misalnya "tidak ada yang rusak". Kalau rating bintang tersedia, aturan "bintang 3 ke bawah" masih lebih baik daripada model ini.
+
+## Isi folder
 
 | Folder | Isi |
 |---|---|
-| `praktikum/` | Praktikum 1 sampai 4 (individu, Breast Cancer) |
-| `proyek/` | Proyek Akhir Radar Keluhan: kode, model, uji, dan hasil |
-| `docs/` | Panduan demo layanan |
+| `proyek/` | Kode, data, model, uji otomatis, dan hasil Radar Keluhan |
+| `praktikum/` | Praktikum 1 sampai 4 (tugas individu Akmal, data Breast Cancer) |
+| `docs/` | Panduan demo |
 
 ## Menjalankan layanan
 
-Dari folder `proyek`, dengan Docker di dalam WSL:
+Butuh Docker. Di laptop kami Docker dipasang di WSL, jadi perintahnya diawali `wsl`. Jalankan dari folder `proyek`:
 
 ```powershell
 wsl docker build -t radar-keluhan:1.0 .
 wsl docker run -d --name radar -p 8001:8000 -v radar-log:/logs radar-keluhan:1.0
 ```
 
-Halaman uji ada di http://127.0.0.1:8001/docs. Untuk memakai versi stabil, tambahkan `-e MODEL_VERSION=stabil`.
+Setelah itu buka http://127.0.0.1:8001/docs untuk mencoba. Ada dua versi model. Bawaannya `kandidat`, dan versi `stabil` bisa dipakai dengan menambahkan `-e MODEL_VERSION=stabil`.
 
-## Mengulang hasil
+## Melatih ulang dan menguji
 
-Memakai Python 3.11, dari folder `proyek`:
+Butuh Python 3.11. Jalankan dari folder `proyek`:
 
 ```powershell
 pip install -r requirements-dev.txt
 python src/data.py
 python src/train.py
-python src/benchmark.py
-python src/benchmark_stages.py
 python src/analysis.py
 python src/monitor.py
 python -m pytest
 ```
 
-Untuk ikut menguji container yang sedang berjalan, jalankan `$env:RADAR_URL='http://127.0.0.1:8001'` sebelum pytest. Waktu rollback diukur dengan `src/rollback_test.py`.
+Kecepatan prediksi diukur dengan `src/benchmark.py` dan `src/benchmark_stages.py`. Angkanya bisa berbeda di laptop lain.
 
-`src/final_test.py` membuka data uji dan menolak berjalan bila `hasil/test_final.json` sudah ada. `src/extra_checks.py` dan `src/report_checks.py` berisi pemeriksaan setelah model dikunci (hasilnya di `hasil/pemeriksaan_tambahan.json` dan `hasil/pemeriksaan_laporan.json`). Angka latency bergantung pada laptop.
+Beberapa uji butuh container yang sedang menyala. Supaya ikut dijalankan, isi dulu alamatnya:
+
+```powershell
+$env:RADAR_URL='http://127.0.0.1:8001'
+```
+
+Data uji hanya dibuka sekali, setelah model dipilih. Karena itu `src/final_test.py` tidak mau berjalan lagi kalau `hasil/test_final.json` sudah ada. Pemeriksaan tambahan setelahnya ada di `src/extra_checks.py`, `src/report_checks.py`, dan `src/tag_agreement.py`.
 
 ## Data
 
-PRDECT-ID, Sutoyo dkk. (2022), https://doi.org/10.17632/574v66hf2v.1, lisensi [CC BY 4.0](http://creativecommons.org/licenses/by/4.0). Perubahan: teks dijadikan huruf kecil, spasi dirapikan, dan duplikat dibuang.
+Data ulasan berasal dari [PRDECT-ID](https://doi.org/10.17632/574v66hf2v.1) (Sutoyo dkk., 2022), lisensi [CC BY 4.0](http://creativecommons.org/licenses/by/4.0). Teksnya kami ubah menjadi huruf kecil, spasinya dirapikan, dan ulasan yang sama dibuang.

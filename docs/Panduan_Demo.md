@@ -44,10 +44,10 @@ wsl docker rm -f radar; wsl docker run -d --name radar -p 8001:8000 -v radar-log
 wsl docker rm -f radar
 ```
 
-Bila dosen ingin melihat alert drift, jalankan simulasinya dari folder `proyek` (sekitar 8 detik):
+Kalau dosen ingin melihat alert drift, jalankan simulasinya dari folder `proyek` (sekitar 8 detik):
 
 ```powershell
 ..\.venv\Scripts\python src/monitor.py
 ```
 
-Bila demo gagal, pakai tangkapan layar di slide 7.
+Kalau demo gagal, pakai tangkapan layar di slide 7.
