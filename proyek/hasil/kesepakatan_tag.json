@@ -1,0 +1,27 @@
+{
+  "n": 20,
+  "sama": 17,
+  "persen": 0.85,
+  "selang": [
+    0.6395767041130426,
+    0.9476322080405041
+  ],
+  "kappa": 0.7909407665505227,
+  "berbeda": [
+    {
+      "row_id": 3009,
+      "tag_awal": "isi campuran",
+      "tag_yudi": "pujian memakai kata negatif"
+    },
+    {
+      "row_id": 4794,
+      "tag_awal": "label meragukan",
+      "tag_yudi": "isi campuran"
+    },
+    {
+      "row_id": 3114,
+      "tag_awal": "huruf dipanjangkan atau slang",
+      "tag_yudi": "pujian tanpa kata kunci jelas"
+    }
+  ]
+}
