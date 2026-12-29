@@ -17,14 +17,14 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 koma = lambda d: plt.FuncFormatter(lambda v, _: f"{v:.{d}f}".replace(".", ","))
 persen = plt.FuncFormatter(lambda v, _: f"{v * 100:.0f}%")
 
-# Tag diberikan dengan membaca 100 kesalahan acak (hasil/error_sample.csv) satu per satu.
+# Tag diberikan dengan membaca 100 kesalahan acak (hasil/error_sample.csv) satu per satu, lalu 11 tag dikoreksi pada 30 Desember 2026.
 TAGS = {
-    "isi campuran": "2231 2401 2413 2423 2448 2631 2636 2637 2640 2921 2922 2947 3009 3044 3048 3126 3519 3521 3590 3625 3641 3865 4037 4131 4214 4228 4283 4729 4798 5063 5064 5092 5176 5183 5307 5328",
-    "pujian memakai kata negatif": "520 617 1159 1212 1221 1520 2497 2907 2954 2980 2982 3517 3539 3572 4150 4153 4691 5292",
-    "pujian tanpa kata kunci jelas": "549 619 1123 1126 1220 1536 1552 1955 2279 3135 3448 3526 3546 3552 3628 4261 4315 4723 4774 5300 5336 5345",
+    "isi campuran": "2231 2401 2413 2423 2448 2631 2636 2637 2640 2921 2922 2947 3009 3044 3048 3126 3519 3521 3526 3590 3625 3641 3865 4037 4131 4214 4228 4283 4729 4798 5063 5064 5092 5176 5183 5307 5328",
+    "pujian memakai kata negatif": "520 549 617 619 1159 1212 1221 1520 1536 2497 2907 2954 2980 2982 3448 3517 3539 3546 3552 3572 3628 4150 4153 4261 4691 5292 5336",
+    "pujian tanpa kata kunci jelas": "1123 1126 1220 1552 1955 2279 4315 4723 4774 5300 5345",
     "huruf dipanjangkan atau slang": "335 1329 1535 1826 1939 2244 2245 2305 2346 2387 3114 3115",
     "keluhan pendek atau halus": "467 856 874 1049 2090 2813 3767 4005",
-    "label meragukan": "2441 3558 4794 4820",
+    "label meragukan": "2441 3135 3558 4794 4820",
 }
 
 
