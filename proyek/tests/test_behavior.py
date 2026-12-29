@@ -29,3 +29,9 @@ def test_directional_negation(predictor):
 def test_negated_complaint_word(predictor):
     """Kelemahan yang terlihat di analisis kesalahan: kata negatif di dalam pujian."""
     assert predictor.predict_proba("tidak ada yang rusak, tidak mengecewakan") < predictor.threshold
+
+
+@pytest.mark.xfail(strict=True, reason="Kelemahan diketahui: teks tanpa kata yang dikenal selalu ditandai keluhan")
+def test_unknown_words(predictor):
+    """Tanpa kata yang dikenal hanya intersep yang tersisa, dan nilainya di atas threshold."""
+    assert predictor.predict_proba("asdfgh") < predictor.threshold

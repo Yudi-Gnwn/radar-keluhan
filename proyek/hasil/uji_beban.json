@@ -2,8 +2,8 @@
   "klien": 10,
   "permintaan": 500,
   "gagal": 0,
-  "p50_ms": 56.84,
-  "p95_ms": 66.7,
-  "p99_ms": 69.43,
-  "permintaan_per_detik": 176.6
+  "p50_ms": 52.44,
+  "p95_ms": 63.67,
+  "p99_ms": 66.48,
+  "permintaan_per_detik": 185.9
 }

@@ -1,0 +1,73 @@
+{
+  "C_lebih_besar": {
+    "5": {
+      "log_loss": 0.16779035359286132,
+      "f1_di_0.5": 0.9495219034912163
+    },
+    "10": {
+      "log_loss": 0.14984636980131066,
+      "f1_di_0.5": 0.9509585376727597
+    },
+    "20": {
+      "log_loss": 0.13958281650033363,
+      "f1_di_0.5": 0.9519123238649072
+    },
+    "50": {
+      "log_loss": 0.13475006995460345,
+      "f1_di_0.5": 0.9503259159361654
+    }
+  },
+  "prevalensi": {
+    "0.52": {
+      "precision": 0.9082656820435964,
+      "biaya_per_100": 9.40547094358886,
+      "biaya_tanpa_model": 48.0,
+      "ditandai_per_100": 56.318514421849756
+    },
+    "0.3": {
+      "precision": 0.7966197069876807,
+      "biaya_per_100": 9.979898749255502,
+      "biaya_tanpa_model": 70.0,
+      "ditandai_per_100": 37.045116140559855
+    },
+    "0.1": {
+      "precision": 0.5038431996339292,
+      "biaya_per_100": 10.502105845316088,
+      "biaya_tanpa_model": 50.0,
+      "ditandai_per_100": 19.523844975750873
+    },
+    "0.05": {
+      "precision": 0.324790796815687,
+      "biaya_per_100": 10.632657619331233,
+      "biaya_tanpa_model": 25.0,
+      "ditandai_per_100": 15.143527184548628
+    }
+  },
+  "audit": {
+    "proporsi_salah_ditandai": 0.0837229069273268,
+    "proporsi_salah_tidak_ditandai": 0.020299145299145328,
+    "batas_ditandai": 16,
+    "batas_tidak_ditandai": 6,
+    "salah_alarm": 0.008227502575363088,
+    "tertangkap_recall_0.95": 0.33847181920230307,
+    "tertangkap_recall_0.9": 0.9202080022453176,
+    "tertangkap_recall_0.85": 0.9960461837429737,
+    "tertangkap_20%_label_berubah": 0.9999994634943474,
+    "salah_alarm_bila_keluhan_10%": 0.9999999999370133
+  },
+  "drift_data_uji": {
+    "n": 1063,
+    "sinyal": {
+      "psi_skor": 0.006350426938556213,
+      "psi_panjang": 0.02365104072782024,
+      "proporsi_keluhan": 0.5625587958607714
+    },
+    "alert": []
+  },
+  "tanpa_kata_dikenal": {
+    "peluang": 0.5119226883209943,
+    "n_data_uji": 12,
+    "bukan_keluhan": 10,
+    "salah_alarm_data_uji": 55
+  }
+}
