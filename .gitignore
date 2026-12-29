@@ -1,6 +1,28 @@
+# Lingkungan Python
 .venv/
 __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Rahasia: kunci API, kata sandi, token
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*
+
+# Log layanan dan berkas sementara
 *.jsonl
 ~$*
+
+# Pengaturan alat di komputer sendiri
+.vscode/
+.idea/
+.claude/
+
+# Catatan persiapan kelompok
+docs/2026-*
+docs/Tanya_Jawab.md
+proyek/hasil/periksa_tag.html

@@ -5,7 +5,7 @@
 | `praktikum/` | Praktikum 1 sampai 4 (individu, Breast Cancer) |
 | `proyek/` | Proyek Akhir Radar Keluhan: kode, model, uji, dan hasil |
 | `laporan/` | Dokumen yang dikumpulkan (Word dan PDF) serta slide |
-| `docs/` | Rancangan, rencana, panduan demo, dan tanya jawab |
+| `docs/` | Panduan demo layanan |
 
 ## Menjalankan layanan
 
