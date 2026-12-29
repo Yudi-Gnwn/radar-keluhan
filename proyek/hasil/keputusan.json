@@ -1,0 +1,62 @@
+{
+  "C_final": 10,
+  "threshold": {
+    "stabil": 0.4,
+    "kandidat": 0.37
+  },
+  "kepekaan_biaya": {
+    "stabil": {
+      "3:1": {
+        "threshold": 0.4,
+        "cost_di_thr": 7.431952662721894,
+        "cost_di_0.5": 8.094674556213018
+      },
+      "5:1": {
+        "threshold": 0.4,
+        "cost_di_thr": 9.183431952662723,
+        "cost_di_0.5": 10.98224852071006
+      },
+      "10:1": {
+        "threshold": 0.26,
+        "cost_di_thr": 11.242603550295858,
+        "cost_di_0.5": 18.201183431952664
+      }
+    },
+    "kandidat": {
+      "3:1": {
+        "threshold": 0.38,
+        "cost_di_thr": 7.3609467455621305,
+        "cost_di_0.5": 8.355029585798816
+      },
+      "5:1": {
+        "threshold": 0.37,
+        "cost_di_thr": 9.159763313609467,
+        "cost_di_0.5": 11.57396449704142
+      },
+      "10:1": {
+        "threshold": 0.14,
+        "cost_di_thr": 11.218934911242604,
+        "cost_di_0.5": 19.621301775147927
+      }
+    }
+  },
+  "selisih_biaya_kandidat_minus_stabil": [
+    -0.023668639053254437,
+    -0.8385906021825096,
+    0.7545927934740064
+  ],
+  "margin": 1.0,
+  "syarat_biaya_lolos": true,
+  "ci_biaya_oof": {
+    "stabil": [
+      7.651972978749501,
+      10.762804598942202
+    ],
+    "kandidat": [
+      7.6002178037504065,
+      10.794684120933763
+    ]
+  },
+  "syarat_latency_lolos": true,
+  "model_utama": "kandidat"
+}
