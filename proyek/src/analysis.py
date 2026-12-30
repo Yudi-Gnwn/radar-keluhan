@@ -31,7 +31,9 @@ TAGS = {
 def main():
     dev, oof = pd.read_csv(ROOT / "data" / "dev.csv"), pd.read_csv(H / "oof.csv")
     decision = json.loads((H / "keputusan.json").read_text())
-    utama = decision["model_utama"]
+    utama = decision.get("model_utama") or (
+        "kandidat" if decision.get("syarat_biaya_lolos") and decision.get("syarat_latency_lolos", True) else "stabil"
+    )
     y, prob, thr = dev["y"].to_numpy(), oof[utama].to_numpy(), decision["threshold"][utama]
 
     sample = pd.read_csv(H / "error_sample.csv")
