@@ -26,45 +26,32 @@ Model masih sering salah pada pujian yang memakai kata negatif, misalnya "tidak 
 
 ## Isi folder
 
-| Folder | Isi |
-|---|---|
-| `proyek/` | Kode, data, model, uji otomatis, dan hasil Radar Keluhan |
-| `praktikum/` | Praktikum 1 sampai 4 (tugas individu Akmal, data Breast Cancer) |
-| `docs/` | Panduan demo |
+Repositori ini memuat **dua tugas terpisah**:
 
-## Menjalankan layanan
+| Folder | Isi | Panduan Menjalankan |
+|---|---|---|
+| `praktikum/` | Tugas Praktikum 1–4 (tugas individu Akmal, data Breast Cancer) | [docs/run-praktikum.md](docs/run-praktikum.md) |
+| `proyek/` | Proyek UAS Radar Keluhan (kode, data, model, uji otomatis, dan hasil) | [docs/run-proyek.md](docs/run-proyek.md) |
+| `docs/` | Panduan menjalankan praktikum, proyek, dan [Panduan Demo](docs/Panduan_Demo.md) | — |
 
-Butuh Docker. Di laptop kami Docker dipasang di WSL, jadi perintahnya diawali `wsl`. Jalankan dari folder `proyek`:
+## Panduan Menjalankan
 
-```powershell
-wsl docker build -t radar-keluhan:1.0 .
-wsl docker run -d --name radar -p 8001:8000 -v radar-log:/logs radar-keluhan:1.0
+Karena `praktikum/` dan `proyek/` memiliki dependensi dan langkah kerja masing-masing, ikuti panduan sesuai bagian yang ingin dijalankan:
+
+- **Menjalankan Tugas Praktikum (`praktikum/`):** lihat [docs/run-praktikum.md](docs/run-praktikum.md)
+- **Menjalankan Proyek Radar Keluhan (`proyek/`):** lihat [docs/run-proyek.md](docs/run-proyek.md)
+- **Demo Presentasi (2 menit):** lihat [docs/Panduan_Demo.md](docs/Panduan_Demo.md)
+
+### Ringkas: menjalankan layanan Radar Keluhan dengan Docker
+
+Jalankan dari folder `proyek/` (tambahkan prefix `wsl` jika Docker berjalan di WSL Windows):
+
+```bash
+docker build -t radar-keluhan:1.0 .
+docker run -d --name radar -p 8001:8000 -v radar-log:/logs radar-keluhan:1.0
 ```
 
-Setelah itu buka http://127.0.0.1:8001/docs untuk mencoba. Ada dua versi model. Bawaannya `kandidat`, dan versi `stabil` bisa dipakai dengan menambahkan `-e MODEL_VERSION=stabil`.
-
-## Melatih ulang dan menguji
-
-Butuh Python 3.11. Jalankan dari folder `proyek`:
-
-```powershell
-pip install -r requirements-dev.txt
-python src/data.py
-python src/train.py
-python src/analysis.py
-python src/monitor.py
-python -m pytest
-```
-
-Kecepatan prediksi diukur dengan `src/benchmark.py` dan `src/benchmark_stages.py`. Angkanya bisa berbeda di laptop lain.
-
-Beberapa uji butuh container yang sedang menyala. Supaya ikut dijalankan, isi dulu alamatnya:
-
-```powershell
-$env:RADAR_URL='http://127.0.0.1:8001'
-```
-
-Data uji hanya dibuka sekali, setelah model dipilih. Karena itu `src/final_test.py` tidak mau berjalan lagi kalau `hasil/test_final.json` sudah ada. Pemeriksaan tambahan setelahnya ada di `src/extra_checks.py`, `src/report_checks.py`, dan `src/tag_agreement.py`.
+Setelah itu buka http://127.0.0.1:8001/docs untuk mencoba. Bawaannya model `kandidat`; untuk versi `stabil`, tambahkan `-e MODEL_VERSION=stabil`.
 
 ## Data
 
